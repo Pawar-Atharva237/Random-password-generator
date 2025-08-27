@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Random Password Generator</title>
+    <link rel="stylesheet" href="stylesheet.css">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Generate a <span>Random password</span></h1>
+      <div class="display">
+        <input type="text" id="password" placeholder="password">
+        <img class="image" src="copy.png" onclick="copyPassword()" alt="Copy Password">
+      </div>
+      <button class="generate" onclick="createPassword()">Generate Password</button>
+    </div>
+
+    <script>
+      const passwordBox = document.getElementById("password");
+      const length = 12;
+
+      const UpperCase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const LowerCase = "abcdefghijklmnopqrstuvwxyz";
+      const numerals = "1234567890";
+      const symbols = "!@#$%^&*(){}[]><";
+
+      const allChars = UpperCase + LowerCase + numerals + symbols;
+
+      function createPassword() {
+        let password = "";
+        password += UpperCase[Math.floor(Math.random() * UpperCase.length)];
+        password += LowerCase[Math.floor(Math.random() * LowerCase.length)];
+        password += numerals[Math.floor(Math.random() * numerals.length)];
+        password += symbols[Math.floor(Math.random() * symbols.length)];
+
+        while (password.length < length) {
+          password += allChars[Math.floor(Math.random() * allChars.length)];
+        }
+
+        passwordBox.value = password;
+      }
+
+      function copyPassword() {
+        if (passwordBox.value) {
+          navigator.clipboard.writeText(passwordBox.value)
+            .then(() => {
+              alert("Password copied to clipboard!");
+            })
+            .catch(err => {
+              console.error("Failed to copy: ", err);
+            });
+        } else {
+          alert("No password to copy!");
+        }
+      }
+    </script>
+  </body>
+</html>
